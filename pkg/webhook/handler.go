@@ -4,26 +4,25 @@ package webhook
 import (
 	"context"
 	"encoding/json"
-	"fmt"
 	"io"
 	"log"
 	"net/http"
 	"sync"
 
-	"github.com/yourusername/whatsapp-go/pkg/client"
-	"github.com/yourusername/whatsapp-go/pkg/config"
-	"github.com/yourusername/whatsapp-go/pkg/models"
+	"github.com/abdul-mohsen/go-whatsapp/pkg/client"
+	"github.com/abdul-mohsen/go-whatsapp/pkg/config"
+	"github.com/abdul-mohsen/go-whatsapp/pkg/models"
 )
 
 // Handler is the webhook handler.
 type Handler struct {
-	config        *config.Config
-	client        *client.Client
-	handlers      *EventHandlers
-	mu            sync.RWMutex
-	logger        Logger
-	verifyToken   string
-	validateSig   bool
+	config      *config.Config
+	client      *client.Client
+	handlers    *EventHandlers
+	mu          sync.RWMutex
+	logger      Logger
+	verifyToken string
+	validateSig bool
 }
 
 // Logger interface for custom logging.
@@ -41,29 +40,29 @@ func (l *defaultLogger) Printf(format string, v ...interface{}) {
 // EventHandlers contains all event handler functions.
 type EventHandlers struct {
 	// Message handlers
-	OnTextMessage        func(ctx context.Context, msg *TextMessageEvent)
-	OnImageMessage       func(ctx context.Context, msg *MediaMessageEvent)
-	OnVideoMessage       func(ctx context.Context, msg *MediaMessageEvent)
-	OnAudioMessage       func(ctx context.Context, msg *MediaMessageEvent)
-	OnDocumentMessage    func(ctx context.Context, msg *DocumentMessageEvent)
-	OnStickerMessage     func(ctx context.Context, msg *MediaMessageEvent)
-	OnLocationMessage    func(ctx context.Context, msg *LocationMessageEvent)
-	OnContactsMessage    func(ctx context.Context, msg *ContactsMessageEvent)
-	OnButtonReply        func(ctx context.Context, msg *ButtonReplyEvent)
-	OnListReply          func(ctx context.Context, msg *ListReplyEvent)
-	OnReactionMessage    func(ctx context.Context, msg *ReactionMessageEvent)
+	OnTextMessage     func(ctx context.Context, msg *TextMessageEvent)
+	OnImageMessage    func(ctx context.Context, msg *MediaMessageEvent)
+	OnVideoMessage    func(ctx context.Context, msg *MediaMessageEvent)
+	OnAudioMessage    func(ctx context.Context, msg *MediaMessageEvent)
+	OnDocumentMessage func(ctx context.Context, msg *DocumentMessageEvent)
+	OnStickerMessage  func(ctx context.Context, msg *MediaMessageEvent)
+	OnLocationMessage func(ctx context.Context, msg *LocationMessageEvent)
+	OnContactsMessage func(ctx context.Context, msg *ContactsMessageEvent)
+	OnButtonReply     func(ctx context.Context, msg *ButtonReplyEvent)
+	OnListReply       func(ctx context.Context, msg *ListReplyEvent)
+	OnReactionMessage func(ctx context.Context, msg *ReactionMessageEvent)
 
 	// Status handlers
-	OnMessageSent        func(ctx context.Context, status *MessageStatusEvent)
-	OnMessageDelivered   func(ctx context.Context, status *MessageStatusEvent)
-	OnMessageRead        func(ctx context.Context, status *MessageStatusEvent)
-	OnMessageFailed      func(ctx context.Context, status *MessageStatusEvent)
+	OnMessageSent      func(ctx context.Context, status *MessageStatusEvent)
+	OnMessageDelivered func(ctx context.Context, status *MessageStatusEvent)
+	OnMessageRead      func(ctx context.Context, status *MessageStatusEvent)
+	OnMessageFailed    func(ctx context.Context, status *MessageStatusEvent)
 
 	// Error handler
-	OnError              func(ctx context.Context, err *WebhookErrorEvent)
+	OnError func(ctx context.Context, err *WebhookErrorEvent)
 
 	// Raw handler (receives all events)
-	OnRawWebhook         func(ctx context.Context, payload *models.WebhookPayload)
+	OnRawWebhook func(ctx context.Context, payload *models.WebhookPayload)
 }
 
 // Option is a function that configures the handler.

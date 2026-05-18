@@ -5,7 +5,7 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/yourusername/whatsapp-go/pkg/models"
+	"github.com/abdul-mohsen/go-whatsapp/pkg/models"
 )
 
 // ===============================
@@ -141,9 +141,9 @@ func (c *Client) GetTemplate(ctx context.Context, templateName string) (*models.
 
 // CreateTemplateRequest contains the data for creating a new template.
 type CreateTemplateRequest struct {
-	Name       string                       `json:"name"`
-	Category   string                       `json:"category"` // MARKETING, UTILITY, AUTHENTICATION
-	Language   string                       `json:"language"`
+	Name       string                        `json:"name"`
+	Category   string                        `json:"category"` // MARKETING, UTILITY, AUTHENTICATION
+	Language   string                        `json:"language"`
 	Components []models.TemplateComponentDef `json:"components"`
 }
 
