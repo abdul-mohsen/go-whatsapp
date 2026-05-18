@@ -4,15 +4,14 @@ package webhook
 import (
 	"context"
 	"encoding/json"
-	"fmt"
 	"io"
 	"log"
 	"net/http"
 	"sync"
 
-	"github.com/yourusername/whatsapp-go/pkg/client"
-	"github.com/yourusername/whatsapp-go/pkg/config"
-	"github.com/yourusername/whatsapp-go/pkg/models"
+	"github.com/abdul-mohsen/go-whatsapp/pkg/client"
+	"github.com/abdul-mohsen/go-whatsapp/pkg/config"
+	"github.com/abdul-mohsen/go-whatsapp/pkg/models"
 )
 
 // Handler is the webhook handler.

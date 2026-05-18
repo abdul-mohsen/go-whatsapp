@@ -1,7 +1,11 @@
 // Package models defines all data structures used by the WhatsApp API.
 package models
 
-import "time"
+import (
+	"encoding/json"
+	"strconv"
+	"time"
+)
 
 // MessagingProduct is the constant for WhatsApp messaging.
 const MessagingProduct = "whatsapp"

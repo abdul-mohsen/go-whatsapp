@@ -5,7 +5,7 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/yourusername/whatsapp-go/pkg/models"
+	"github.com/abdul-mohsen/go-whatsapp/pkg/models"
 )
 
 // ===============================

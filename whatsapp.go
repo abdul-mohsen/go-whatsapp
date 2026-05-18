@@ -12,8 +12,8 @@
 //	    "context"
 //	    "log"
 //
-//	    "github.com/yourusername/whatsapp-go/pkg/client"
-//	    "github.com/yourusername/whatsapp-go/pkg/config"
+//	    "github.com/abdul-mohsen/go-whatsapp/pkg/client"
+//	    "github.com/abdul-mohsen/go-whatsapp/pkg/config"
 //	)
 //
 //	func main() {
@@ -38,11 +38,11 @@
 package whatsapp
 
 import (
-	"github.com/yourusername/whatsapp-go/pkg/client"
-	"github.com/yourusername/whatsapp-go/pkg/config"
-	"github.com/yourusername/whatsapp-go/pkg/errors"
-	"github.com/yourusername/whatsapp-go/pkg/models"
-	"github.com/yourusername/whatsapp-go/pkg/webhook"
+	"github.com/abdul-mohsen/go-whatsapp/pkg/client"
+	"github.com/abdul-mohsen/go-whatsapp/pkg/config"
+	"github.com/abdul-mohsen/go-whatsapp/pkg/errors"
+	"github.com/abdul-mohsen/go-whatsapp/pkg/models"
+	"github.com/abdul-mohsen/go-whatsapp/pkg/webhook"
 )
 
 // Re-export main types for convenient access

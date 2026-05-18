@@ -11,9 +11,9 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/yourusername/whatsapp-go/pkg/client"
-	"github.com/yourusername/whatsapp-go/pkg/config"
-	"github.com/yourusername/whatsapp-go/pkg/webhook"
+	"github.com/abdul-mohsen/go-whatsapp/pkg/client"
+	"github.com/abdul-mohsen/go-whatsapp/pkg/config"
+	"github.com/abdul-mohsen/go-whatsapp/pkg/webhook"
 )
 
 func main() {
