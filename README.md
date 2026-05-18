@@ -17,7 +17,7 @@ A comprehensive, production-ready Go library for the WhatsApp Business Cloud API
 ## Installation
 
 ```bash
-go get github.com/abdul-mohsen/whatsapp-go
+go get github.com/abdul-mohsen/go-whatsapp
 ```
 
 ## Quick Start

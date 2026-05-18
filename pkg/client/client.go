@@ -13,8 +13,8 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/yourusername/whatsapp-go/pkg/config"
-	"github.com/yourusername/whatsapp-go/pkg/errors"
+	"github.com/abdul-mohsen/go-whatsapp/pkg/config"
+	"github.com/abdul-mohsen/go-whatsapp/pkg/errors"
 )
 
 // Client is the WhatsApp API client.

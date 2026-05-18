@@ -1,7 +1,11 @@
 // Package models defines all data structures used by the WhatsApp API.
 package models
 
-import "time"
+import (
+	"encoding/json"
+	"strconv"
+	"time"
+)
 
 // MessagingProduct is the constant for WhatsApp messaging.
 const MessagingProduct = "whatsapp"
@@ -131,11 +135,11 @@ type MediaUploadResponse struct {
 
 // MediaURLResponse contains the URL of uploaded media.
 type MediaURLResponse struct {
-	URL           string `json:"url"`
-	MimeType      string `json:"mime_type"`
-	SHA256        string `json:"sha256"`
-	FileSize      int64  `json:"file_size"`
-	ID            string `json:"id"`
+	URL              string `json:"url"`
+	MimeType         string `json:"mime_type"`
+	SHA256           string `json:"sha256"`
+	FileSize         int64  `json:"file_size"`
+	ID               string `json:"id"`
 	MessagingProduct string `json:"messaging_product"`
 }
 
@@ -231,21 +235,21 @@ type ReactionContent struct {
 type InteractiveType string
 
 const (
-	InteractiveTypeButton     InteractiveType = "button"
-	InteractiveTypeList       InteractiveType = "list"
-	InteractiveTypeProduct    InteractiveType = "product"
+	InteractiveTypeButton      InteractiveType = "button"
+	InteractiveTypeList        InteractiveType = "list"
+	InteractiveTypeProduct     InteractiveType = "product"
 	InteractiveTypeProductList InteractiveType = "product_list"
-	InteractiveTypeFlow       InteractiveType = "flow"
-	InteractiveTypeCTA        InteractiveType = "cta_url"
+	InteractiveTypeFlow        InteractiveType = "flow"
+	InteractiveTypeCTA         InteractiveType = "cta_url"
 )
 
 // InteractiveContent represents interactive message content.
 type InteractiveContent struct {
-	Type   InteractiveType      `json:"type"`
-	Header *InteractiveHeader   `json:"header,omitempty"`
-	Body   InteractiveBody      `json:"body"`
-	Footer *InteractiveFooter   `json:"footer,omitempty"`
-	Action InteractiveAction    `json:"action"`
+	Type   InteractiveType    `json:"type"`
+	Header *InteractiveHeader `json:"header,omitempty"`
+	Body   InteractiveBody    `json:"body"`
+	Footer *InteractiveFooter `json:"footer,omitempty"`
+	Action InteractiveAction  `json:"action"`
 }
 
 // InteractiveHeader represents the header of an interactive message.
@@ -277,7 +281,7 @@ type InteractiveAction struct {
 	Sections []InteractiveSection `json:"sections,omitempty"`
 
 	// For CTA URL type
-	Name       string `json:"name,omitempty"`        // "cta_url"
+	Name       string         `json:"name,omitempty"` // "cta_url"
 	Parameters *CTAParameters `json:"parameters,omitempty"`
 
 	// For product type
@@ -287,8 +291,8 @@ type InteractiveAction struct {
 
 // InteractiveButton represents a button in an interactive message.
 type InteractiveButton struct {
-	Type  string             `json:"type"` // "reply"
-	Reply InteractiveReply   `json:"reply"`
+	Type  string           `json:"type"` // "reply"
+	Reply InteractiveReply `json:"reply"`
 }
 
 // InteractiveReply represents a reply button.
@@ -299,7 +303,7 @@ type InteractiveReply struct {
 
 // InteractiveSection represents a section in a list message.
 type InteractiveSection struct {
-	Title string          `json:"title,omitempty"`
+	Title string           `json:"title,omitempty"`
 	Rows  []InteractiveRow `json:"rows"`
 }
 
@@ -377,8 +381,8 @@ type TemplateParameter struct {
 // CurrencyParam represents a currency parameter.
 type CurrencyParam struct {
 	FallbackValue string `json:"fallback_value"`
-	Code          string `json:"code"`          // ISO 4217 code
-	Amount1000    int64  `json:"amount_1000"`   // Amount in thousandths
+	Code          string `json:"code"`        // ISO 4217 code
+	Amount1000    int64  `json:"amount_1000"` // Amount in thousandths
 }
 
 // DateTimeParam represents a date/time parameter.
@@ -392,14 +396,14 @@ type DateTimeParam struct {
 
 // BusinessProfile represents the WhatsApp Business Profile.
 type BusinessProfile struct {
-	MessagingProduct string   `json:"messaging_product,omitempty"`
-	About            string   `json:"about,omitempty"`
-	Address          string   `json:"address,omitempty"`
-	Description      string   `json:"description,omitempty"`
-	Email            string   `json:"email,omitempty"`
-	ProfilePictureURL string  `json:"profile_picture_url,omitempty"`
-	Websites         []string `json:"websites,omitempty"`
-	Vertical         string   `json:"vertical,omitempty"`
+	MessagingProduct  string   `json:"messaging_product,omitempty"`
+	About             string   `json:"about,omitempty"`
+	Address           string   `json:"address,omitempty"`
+	Description       string   `json:"description,omitempty"`
+	Email             string   `json:"email,omitempty"`
+	ProfilePictureURL string   `json:"profile_picture_url,omitempty"`
+	Websites          []string `json:"websites,omitempty"`
+	Vertical          string   `json:"vertical,omitempty"`
 }
 
 // BusinessProfileResponse is the response for business profile requests.
@@ -413,10 +417,10 @@ type BusinessProfileResponse struct {
 
 // PhoneNumber represents a WhatsApp phone number.
 type PhoneNumber struct {
-	ID                    string `json:"id"`
-	DisplayPhoneNumber    string `json:"display_phone_number"`
-	VerifiedName          string `json:"verified_name"`
-	QualityRating         string `json:"quality_rating"`
+	ID                     string `json:"id"`
+	DisplayPhoneNumber     string `json:"display_phone_number"`
+	VerifiedName           string `json:"verified_name"`
+	QualityRating          string `json:"quality_rating"`
 	CodeVerificationStatus string `json:"code_verification_status,omitempty"`
 }
 
@@ -444,21 +448,21 @@ type Cursors struct {
 
 // Template represents a message template.
 type Template struct {
-	ID         string             `json:"id"`
-	Name       string             `json:"name"`
-	Status     string             `json:"status"`
-	Category   string             `json:"category"`
-	Language   string             `json:"language"`
+	ID         string                 `json:"id"`
+	Name       string                 `json:"name"`
+	Status     string                 `json:"status"`
+	Category   string                 `json:"category"`
+	Language   string                 `json:"language"`
 	Components []TemplateComponentDef `json:"components,omitempty"`
 }
 
 // TemplateComponentDef represents a template component definition.
 type TemplateComponentDef struct {
-	Type    string                 `json:"type"`
-	Format  string                 `json:"format,omitempty"`
-	Text    string                 `json:"text,omitempty"`
-	Buttons []TemplateButtonDef    `json:"buttons,omitempty"`
-	Example *TemplateExample       `json:"example,omitempty"`
+	Type    string              `json:"type"`
+	Format  string              `json:"format,omitempty"`
+	Text    string              `json:"text,omitempty"`
+	Buttons []TemplateButtonDef `json:"buttons,omitempty"`
+	Example *TemplateExample    `json:"example,omitempty"`
 }
 
 // TemplateButtonDef represents a button in a template definition.
@@ -471,9 +475,9 @@ type TemplateButtonDef struct {
 
 // TemplateExample represents example values for a template.
 type TemplateExample struct {
-	HeaderText  []string   `json:"header_text,omitempty"`
-	BodyText    [][]string `json:"body_text,omitempty"`
-	HeaderHandle []string  `json:"header_handle,omitempty"`
+	HeaderText   []string   `json:"header_text,omitempty"`
+	BodyText     [][]string `json:"body_text,omitempty"`
+	HeaderHandle []string   `json:"header_handle,omitempty"`
 }
 
 // TemplatesResponse is the response for templates requests.
@@ -506,12 +510,12 @@ type WebhookChange struct {
 
 // WebhookValue contains the actual webhook data.
 type WebhookValue struct {
-	MessagingProduct string            `json:"messaging_product"`
-	Metadata         WebhookMetadata   `json:"metadata"`
-	Contacts         []WebhookContact  `json:"contacts,omitempty"`
-	Messages         []IncomingMessage `json:"messages,omitempty"`
+	MessagingProduct string                `json:"messaging_product"`
+	Metadata         WebhookMetadata       `json:"metadata"`
+	Contacts         []WebhookContact      `json:"contacts,omitempty"`
+	Messages         []IncomingMessage     `json:"messages,omitempty"`
 	Statuses         []MessageStatusUpdate `json:"statuses,omitempty"`
-	Errors           []WebhookError    `json:"errors,omitempty"`
+	Errors           []WebhookError        `json:"errors,omitempty"`
 }
 
 // WebhookMetadata contains metadata about the webhook.
@@ -533,12 +537,12 @@ type ContactProfile struct {
 
 // IncomingMessage represents an incoming message.
 type IncomingMessage struct {
-	ID        string            `json:"id"`
-	From      string            `json:"from"`
-	Timestamp string            `json:"timestamp"`
-	Type      MessageType       `json:"type"`
-	Context   *MessageContext   `json:"context,omitempty"`
-	Errors    []WebhookError    `json:"errors,omitempty"`
+	ID        string          `json:"id"`
+	From      string          `json:"from"`
+	Timestamp string          `json:"timestamp"`
+	Type      MessageType     `json:"type"`
+	Context   *MessageContext `json:"context,omitempty"`
+	Errors    []WebhookError  `json:"errors,omitempty"`
 
 	// Message content based on type
 	Text        *IncomingText        `json:"text,omitempty"`
@@ -587,8 +591,8 @@ type IncomingDocument struct {
 
 // IncomingInteractive represents an interactive response.
 type IncomingInteractive struct {
-	Type        string               `json:"type"` // button_reply, list_reply
-	ButtonReply *InteractiveReply    `json:"button_reply,omitempty"`
+	Type        string                `json:"type"` // button_reply, list_reply
+	ButtonReply *InteractiveReply     `json:"button_reply,omitempty"`
 	ListReply   *InteractiveListReply `json:"list_reply,omitempty"`
 }
 
@@ -613,14 +617,14 @@ type IncomingReaction struct {
 
 // Referral represents click-to-WhatsApp referral data.
 type Referral struct {
-	SourceURL  string `json:"source_url"`
-	SourceType string `json:"source_type"`
-	SourceID   string `json:"source_id"`
-	Headline   string `json:"headline,omitempty"`
-	Body       string `json:"body,omitempty"`
-	MediaType  string `json:"media_type,omitempty"`
-	ImageURL   string `json:"image_url,omitempty"`
-	VideoURL   string `json:"video_url,omitempty"`
+	SourceURL    string `json:"source_url"`
+	SourceType   string `json:"source_type"`
+	SourceID     string `json:"source_id"`
+	Headline     string `json:"headline,omitempty"`
+	Body         string `json:"body,omitempty"`
+	MediaType    string `json:"media_type,omitempty"`
+	ImageURL     string `json:"image_url,omitempty"`
+	VideoURL     string `json:"video_url,omitempty"`
 	ThumbnailURL string `json:"thumbnail_url,omitempty"`
 }
 
@@ -634,13 +638,13 @@ type SystemMessage struct {
 
 // MessageStatusUpdate represents a message status update.
 type MessageStatusUpdate struct {
-	ID           string          `json:"id"`
-	Status       MessageStatus   `json:"status"`
-	Timestamp    string          `json:"timestamp"`
-	RecipientID  string          `json:"recipient_id"`
-	Conversation *Conversation   `json:"conversation,omitempty"`
-	Pricing      *Pricing        `json:"pricing,omitempty"`
-	Errors       []WebhookError  `json:"errors,omitempty"`
+	ID           string         `json:"id"`
+	Status       MessageStatus  `json:"status"`
+	Timestamp    string         `json:"timestamp"`
+	RecipientID  string         `json:"recipient_id"`
+	Conversation *Conversation  `json:"conversation,omitempty"`
+	Pricing      *Pricing       `json:"pricing,omitempty"`
+	Errors       []WebhookError `json:"errors,omitempty"`
 }
 
 // Conversation contains conversation information.

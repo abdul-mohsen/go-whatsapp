@@ -4,6 +4,7 @@ package client
 import (
 	"bytes"
 	"context"
+	"encoding/json"
 	"fmt"
 	"io"
 	"mime/multipart"
@@ -11,8 +12,8 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/yourusername/whatsapp-go/pkg/errors"
-	"github.com/yourusername/whatsapp-go/pkg/models"
+	"github.com/abdul-mohsen/go-whatsapp/pkg/errors"
+	"github.com/abdul-mohsen/go-whatsapp/pkg/models"
 )
 
 // Supported media types and their MIME types

@@ -6,9 +6,9 @@ import (
 	"fmt"
 	"log"
 
-	"github.com/yourusername/whatsapp-go/pkg/client"
-	"github.com/yourusername/whatsapp-go/pkg/config"
-	"github.com/yourusername/whatsapp-go/pkg/models"
+	"github.com/abdul-mohsen/go-whatsapp/pkg/client"
+	"github.com/abdul-mohsen/go-whatsapp/pkg/config"
+	"github.com/abdul-mohsen/go-whatsapp/pkg/models"
 )
 
 func main() {
@@ -127,9 +127,9 @@ func main() {
 		Language: "en_US",
 		Components: []models.TemplateComponentDef{
 			{
-				Type: "HEADER",
+				Type:   "HEADER",
 				Format: "TEXT",
-				Text: "Order Update",
+				Text:   "Order Update",
 			},
 			{
 				Type: "BODY",
